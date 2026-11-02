@@ -15,7 +15,7 @@ const projetos = defineCollection({
       situacao: z.enum(['No ar', 'Em produção', 'Disponível', 'Em desenvolvimento', 'Uso pessoal', 'Concluído']),
       // "privado": o código não é público; a página diz que o acesso é sob pedido.
       // "empresa": feito no trabalho; o código é da empresa e não pode ser compartilhado.
-      codigo: z.enum(['privado', 'aberto', 'empresa']),
+      codigo: z.enum(['privado', 'aberto', 'publico', 'empresa']),
       stack: z.array(z.string()),
       numeros: z.array(z.object({ valor: z.string(), rotulo: z.string() })).default([]),
       links: z

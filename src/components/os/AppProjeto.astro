@@ -26,7 +26,9 @@ const noAr = ['No ar', 'Em produção', 'Disponível'].includes(data.situacao);
         <div class="selos">
           <span class:list={['selo', noAr && 'ok']}>{data.situacao}</span>
           {
-            data.codigo === 'aberto' ? (
+            data.codigo === 'publico' ? (
+              <span class="selo aberto">Código público</span>
+            ) : data.codigo === 'aberto' ? (
               <span class="selo aberto">Código aberto</span>
             ) : data.codigo === 'empresa' ? (
               <span class="selo fechado" title="Projeto feito no trabalho. O código pertence à empresa.">

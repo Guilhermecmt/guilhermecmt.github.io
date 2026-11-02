@@ -13,7 +13,7 @@ interface Projeto {
   resumo: string;
   tipo: string;
   situacao: string;
-  codigo: 'privado' | 'aberto' | 'empresa';
+  codigo: 'privado' | 'aberto' | 'publico' | 'empresa';
   stack: string[];
   demo: string | null;
   repo: string | null;
@@ -699,7 +699,7 @@ const explorador = $('[data-explorador]')!;
 const listaPr = $('.pr-lista', explorador)!;
 let selecionado = dados.projetos[0]?.slug ?? '';
 
-const textoCodigo = { aberto: 'código aberto', privado: 'código privado', empresa: 'feito no trabalho' };
+const textoCodigo = { aberto: 'código aberto', publico: 'código público', privado: 'código privado', empresa: 'feito no trabalho' };
 
 const itemPr = (slug: string) => $<HTMLElement>(`.pr-item[data-slug="${slug}"]`, listaPr);
 const itensVisiveis = () => $$('.pr-item', listaPr).filter((i) => !i.closest('li')!.hidden);
@@ -1389,7 +1389,7 @@ function lerArquivo(c: string[]) {
     return (
       `# ${p.titulo}\n\n${p.resumo}\n\n` +
       `Tipo:        ${p.tipo}\nSituação:    ${p.situacao}\n` +
-      `Código:      ${{ aberto: 'aberto', privado: 'privado (acesso sob pedido)', empresa: 'da empresa (feito no trabalho)' }[p.codigo]}\n` +
+      `Código:      ${{ aberto: 'aberto', publico: 'público', privado: 'privado (acesso sob pedido)', empresa: 'da empresa (feito no trabalho)' }[p.codigo]}\n` +
       `Tecnologias: ${p.stack.join(', ')}\n\nPara ver tudo: abrir ${p.slug}\n`
     );
   }
@@ -2498,7 +2498,7 @@ function falasAoAbrir(id: string) {
     const opcoes: OpcaoPg[] =
       p.codigo === 'privado'
         ? [opcaoContato('Quero ver o código', `Acesso ao código: ${p.titulo}`, `Olá, Guilherme! Li sobre o ${p.titulo} e gostaria de ver o código. Pode liberar o acesso ao repositório?`)]
-        : p.codigo === 'aberto' && p.repo
+        : (p.codigo === 'aberto' || p.codigo === 'publico') && p.repo
           ? [{ rotulo: 'Quero ver o código', acao: () => (esconderPinguim(true), window.open(p.repo!, '_blank', 'noopener')) }]
           : [opcaoContato('Quero saber mais', `Sobre o ${p.titulo}`, `Olá, Guilherme! Li sobre o ${p.titulo} e queria saber como foi feito.`)];
     dica('leitura', j.el, 'Você está lendo tudo mesmo? Respeito. A maioria só olha as fotos.', [

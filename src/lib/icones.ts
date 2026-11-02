@@ -7,6 +7,11 @@ export interface IconeProjeto {
 }
 
 export const iconesProjeto: Record<string, IconeProjeto> = {
+  'xadrez-professor': {
+    cores: ['#8acb9a', '#315b49'],
+    desenho:
+      '<path d="M17 35V22l5-8 9-3 2 5-5 3 4 5-3 4-4-2-4 3v6Z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M13 37h23" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  },
   'academia-dos-sabios': {
     cores: ['#ffd77e', '#c47a18'],
     desenho:

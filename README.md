@@ -8,6 +8,7 @@ Desenvolvedor full-stack. Faço software inteiro: da primeira tabela do banco ao
 
 | Projeto | O que é |
 |---|---|
+| [Xadrez Professor](https://guilhermecmt.github.io/projetos/xadrez-professor/) | Curso interativo de xadrez em português, com 30 microaulas, replay e desafios. [Experimentar](https://guilhermecmt.github.io/xadrez-professor/) · [Código público](https://github.com/Guilhermecmt/xadrez-professor). |
 | [Academia dos Sábios](https://guilhermecmt.github.io/projetos/academia-dos-sabios/) | Conversas com filósofos da história, reconstruídos a partir das próprias obras. [No ar](https://academia-dos-sabios-server.vercel.app). |
 | [Compressor](https://guilhermecmt.github.io/projetos/compressor/) | Ferramenta interna que comprime, converte e organiza PDFs, imagens, vídeos e documentos do Office sem mandar nada para fora da empresa. Feito no trabalho. |
 | [Dashboards Hub](https://guilhermecmt.github.io/projetos/dashboards-hub/) | Central com login único para os painéis de comissões, comercial e financeiro de uma corretora, com perfis por setor. Feito no trabalho. |
