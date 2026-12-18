@@ -10,7 +10,7 @@ export const iconesProjeto: Record<string, IconeProjeto> = {
   'xadrez-professor': {
     cores: ['#8acb9a', '#315b49'],
     desenho:
-      '<path d="M17 35V22l5-8 9-3 2 5-5 3 4 5-3 4-4-2-4 3v6Z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M13 37h23" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+      '<path d="M15.5 34.6C15.5 29 22 27.4 22.8 22.6C20.8 24.2 18.8 24.2 17.2 25.8L15.4 27.4C13.8 28.4 11.6 27 11.2 25.1C11 24 11.4 23.2 12 22.3L16.2 15.4C17 13.4 18 12.2 19.6 11.2L19.4 7.2L23.8 10C31.6 10.4 36.6 17 36 26C35.8 29.4 34.4 31.6 34 34.6Z" stroke="#fff" stroke-width="1" stroke-linejoin="round"/><circle cx="20.4" cy="16.6" r="1.5" fill="#315b49"/><path d="M26.4 13.6C31 15.4 32.8 20 32 25.6" fill="none" stroke="#315b49" stroke-width="1.9" stroke-linecap="round"/><rect x="12.5" y="36.4" width="24" height="4" rx="1.5"/>',
   },
   'academia-dos-sabios': {
     cores: ['#ffd77e', '#c47a18'],
