@@ -1,6 +1,7 @@
 ---
 titulo: Dashboards Hub
 resumo: Central com login único para os painéis de comissões, comercial e financeiro de uma corretora de seguros, com perfis por setor e os dados importados salvos.
+pasta: profissionais
 ordem: 3
 tipo: Painéis de dados (web)
 periodo: '2026'

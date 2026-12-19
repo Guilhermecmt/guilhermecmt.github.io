@@ -23,9 +23,19 @@ interface Props {
   erro404?: boolean;
 }
 
-const { inicial = ['sobre', 'projetos'], inicialMovel = [], erro404 = false } = Astro.props;
+const { inicial = ['sobre', 'pessoais', 'profissionais'], inicialMovel = [], erro404 = false } = Astro.props;
 
-const projetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const todos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const pastas = [
+  { id: 'pessoais', nome: 'Projetos pessoais', curto: 'Pessoais' },
+  { id: 'profissionais', nome: 'Projetos profissionais', curto: 'Profissionais' },
+].map((pasta) => ({ ...pasta, projetos: todos.filter((p) => p.data.pasta === pasta.id) }));
+const projetos = pastas.flatMap((pasta) => pasta.projetos);
+// "Próximo projeto" dá a volta dentro da mesma pasta.
+const proximoDe = (p: (typeof todos)[number]) => {
+  const vizinhos = projetos.filter((o) => o.data.pasta === p.data.pasta);
+  return vizinhos[(vizinhos.indexOf(p) + 1) % vizinhos.length];
+};
 const capas = await Promise.all(
   projetos.map((p) => (p.data.capa ? getImage({ src: p.data.capa, width: 960, format: 'webp' }) : null)),
 );
@@ -43,6 +53,7 @@ const dados = {
     tipo: p.data.tipo,
     situacao: p.data.situacao,
     codigo: p.data.codigo,
+    pasta: p.data.pasta,
     stack: p.data.stack,
     demo: p.data.links.demo ?? null,
     repo: p.data.links.codigo ?? null,
@@ -52,7 +63,7 @@ const dados = {
 };
 
 const apps = [
-  { id: 'projetos', nome: 'Projetos', icone: 'i-pasta' },
+  ...pastas.map((pasta) => ({ id: pasta.id, nome: pasta.nome, icone: `i-pasta-${pasta.id}` })),
   { id: 'sobre', nome: 'Sobre mim', icone: 'i-usuario' },
   { id: 'contato', nome: 'Contato', icone: 'i-correio' },
   { id: 'terminal', nome: 'Terminal', icone: 'i-terminal' },
@@ -72,7 +83,8 @@ const leiaMe = `LEIA-ME.txt
 Bem-vindo ao GuiOs 26x.04p, o portfólio de ${site.nome}.
 
 COMO NAVEGAR
-  - A pasta Projetos tem os ${projetos.length} projetos. Duplo clique abre um deles.
+  - São ${projetos.length} projetos em duas pastas: Projetos pessoais e Projetos
+    profissionais. Duplo clique abre um deles.
   - Selecione um projeto e aperte ESPAÇO para espiar sem abrir.
   - O Dock, lá embaixo, abre as janelas. Passe o mouse para ver a lupa.
   - O botão verde "iniciar", no canto de cima, reúne tudo num lugar só.
@@ -163,7 +175,7 @@ Feito à mão com Astro. Sem rastreadores.`;
     <button type="button" role="menuitem" data-cmd="desligar">Desligar…</button>
   </div>
   <div class="menu-lista" id="menu-arquivo" role="menu" hidden>
-    <button type="button" role="menuitem" data-cmd="abrir:projetos">Abrir Projetos</button>
+    {pastas.map((pasta) => <button type="button" role="menuitem" data-cmd={`abrir:${pasta.id}`}>Abrir {pasta.nome}</button>)}
     <button type="button" role="menuitem" data-cmd="abrir:contato">Nova mensagem</button>
     <button type="button" role="menuitem" data-cmd="abrir:terminal">Novo terminal</button>
     <hr />
@@ -207,24 +219,26 @@ Feito à mão com Astro. Sem rastreadores.`;
     </div>
     <div class="mi-corpo">
       <div class="mi-col">
-        <button class="mi-item grande" type="button" role="menuitem" data-cmd="abrir:projetos">
-          <Ic id="i-pasta" /><span><b>Projetos</b><small>Explorador</small></span>
-        </button>
-        <button class="mi-item grande" type="button" role="menuitem" data-cmd="abrir:contato">
-          <Ic id="i-correio" /><span><b>Contato</b><small>Correio</small></span>
-        </button>
-        <hr />
         {
-          projetos.map((p) => (
-            <button class="mi-item peq" type="button" role="menuitem" data-cmd={`projeto:${p.id}`}>
-              <Ic id={`p-${p.id}`} />
-              {p.data.titulo}
-            </button>
+          pastas.map((pasta, i) => (
+            <>
+              {i > 0 && <hr />}
+              <button class="mi-item" type="button" role="menuitem" data-cmd={`abrir:${pasta.id}`}>
+                <Ic id={`i-pasta-${pasta.id}`} /><b>{pasta.nome}</b>
+              </button>
+              {pasta.projetos.map((p) => (
+                <button class="mi-item peq" type="button" role="menuitem" data-cmd={`projeto:${p.id}`}>
+                  <Ic id={`p-${p.id}`} />
+                  {p.data.titulo}
+                </button>
+              ))}
+            </>
           ))
         }
       </div>
       <div class="mi-col dir">
         <button class="mi-item" type="button" role="menuitem" data-cmd="abrir:sobre"><Ic id="i-usuario" /> Sobre mim</button>
+        <button class="mi-item" type="button" role="menuitem" data-cmd="abrir:contato"><Ic id="i-correio" /> Contato</button>
         <button class="mi-item" type="button" role="menuitem" data-cmd="abrir:leiame"><Ic id="i-bloco" /> LEIA-ME</button>
         <button class="mi-item" type="button" role="menuitem" data-cmd="abrir:terminal"><Ic id="i-terminal" /> Terminal</button>
         <button class="mi-item" type="button" role="menuitem" data-cmd="abrir:paciencia"><Ic id="i-paciencia" /> Paciência</button>
@@ -317,9 +331,13 @@ Feito à mão com Astro. Sem rastreadores.`;
 
   <!-- Janelas -->
   <main class="janelas" id="conteudo">
-    <Janela id="projetos" titulo="Projetos" icone="i-pasta" app="Explorador" largura={860} altura={560}>
-      <AppProjetos projetos={projetos} />
-    </Janela>
+    {
+      pastas.map((pasta) => (
+        <Janela id={pasta.id} titulo={pasta.nome} icone={`i-pasta-${pasta.id}`} app="Explorador" largura={860} altura={560}>
+          <AppProjetos pasta={pasta.id as 'pessoais' | 'profissionais'} projetos={pasta.projetos} />
+        </Janela>
+      ))
+    }
 
     <Janela id="sobre" titulo="Sobre mim" icone="i-usuario" app="Sobre" largura={380} altura={600}>
       <AppSobre />
@@ -330,7 +348,7 @@ Feito à mão com Astro. Sem rastreadores.`;
     </Janela>
 
     {
-      projetos.map((p, i) => (
+      projetos.map((p) => (
         <Janela
           id={`projeto-${p.id}`}
           titulo={p.data.titulo}
@@ -341,7 +359,7 @@ Feito à mão com Astro. Sem rastreadores.`;
           url={`/projetos/${p.id}/`}
           class="janela-projeto"
         >
-          <AppProjeto projeto={p} proximo={projetos[(i + 1) % projetos.length]} />
+          <AppProjeto projeto={p} proximo={proximoDe(p)} />
         </Janela>
       ))
     }
@@ -437,7 +455,7 @@ Feito à mão com Astro. Sem rastreadores.`;
           está no próprio sistema; as outras pedem um pouco de calma.
         </p>
         <ol class="cofre-pistas">
-          <li>Quantos projetos há na pasta Projetos{projetos.length >= 10 ? ' (só o último algarismo)' : ''}?</li>
+          <li>Quantos projetos há nas duas pastas de projetos, somadas{projetos.length >= 10 ? ' (só o último algarismo)' : ''}?</li>
           <li>3 pinguins comprimem 3 PDFs em 3 minutos. Quantos minutos 30 pinguins levam para comprimir 30 PDFs?</li>
           <li>Quantos pinguins de cada espécie Moisés levou na arca?</li>
           <li>Sócrates disse: "Só sei que nada sei". Quantas coisas ele sabia?</li>
@@ -472,7 +490,7 @@ Feito à mão com Astro. Sem rastreadores.`;
                 <p>
                   <code>bash: cd: <span data-caminho>esta página</span>: Arquivo ou diretório inexistente</code>
                 </p>
-                <p>O endereço pode ter mudado. Os projetos estão todos na pasta Projetos.</p>
+                <p>O endereço pode ter mudado. Os projetos estão todos nas duas pastas de projetos.</p>
               </>
             )
           }
@@ -535,12 +553,13 @@ Feito à mão com Astro. Sem rastreadores.`;
         <img class="avatar foto" src="/perfil.webp" alt="" width="320" height="320" decoding="async" />
         <div>
           <h2>{site.nome}</h2>
-          <p>{site.papel}. {projetos.length} projetos na pasta Projetos.</p>
+          <p>{site.papel}. {projetos.length} projetos em duas pastas.</p>
         </div>
       </div>
     </section>
     <ul class="home-grade">
       <li><button class="app-ic" type="button" data-cmd="abrir:leiame"><Ic id="i-bloco" /><span class="rotulo">LEIA-ME</span></button></li>
+      <li><button class="app-ic" type="button" data-cmd="abrir:terminal"><Ic id="i-terminal" /><span class="rotulo">Terminal</span></button></li>
       <li><button class="app-ic" type="button" data-cmd="central"><Ic id="i-controle" /><span class="rotulo">Ajustes</span></button></li>
       <li><button class="app-ic" type="button" data-cmd="abrir:lixeira"><Ic id="i-lixeira-cheia" class="ic-lixeira" /><span class="rotulo">Lixeira</span></button></li>
       <li><button class="app-ic" type="button" data-cmd="abrir:paciencia"><Ic id="i-paciencia" /><span class="rotulo">Paciência</span></button></li>
@@ -561,7 +580,7 @@ Feito à mão com Astro. Sem rastreadores.`;
     <button class="home-busca" type="button" data-cmd="busca"><svg aria-hidden="true"><use href="#g-lupa"></use></svg> Buscar</button>
     <div class="home-dock">
       {
-        apps.slice(0, 4).map((a) => (
+        apps.filter((a) => [...pastas.map((p) => p.id), 'sobre', 'contato'].includes(a.id)).map((a) => (
           <button class="app-ic" type="button" data-cmd={`abrir:${a.id}`} aria-label={a.nome}>
             <Ic id={a.icone} />
             <span class="rotulo">{a.nome}</span>

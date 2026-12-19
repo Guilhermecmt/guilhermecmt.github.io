@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Ilustração do M@nday, com um quadro de exemplo, uma automação, um painel e o assistente de IA">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1230"/><stop offset="1" stop-color="#1b1f5c"/></linearGradient>
+    <radialGradient id="brilho" cx="0.8" cy="0.1" r="0.6"><stop offset="0" stop-color="#7c8cff" stop-opacity="0.3"/><stop offset="1" stop-color="#7c8cff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cartao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.09"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#fundo)"/>
+  <rect width="1600" height="1000" fill="url(#brilho)"/>
+  <g font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+    <text x="120" y="150" font-size="26" font-weight="600" fill="#b9c3ff" letter-spacing="4">GESTÃO DE TRABALHO</text>
+    <text x="120" y="215" font-size="52" font-weight="600" fill="#fff">O quadro no centro, o resto em volta</text>
+    <rect x="120" y="290" width="900" height="590" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="160" y="348" font-size="30" font-weight="600" fill="#fff">Tarefas da semana</text>
+    <text x="160" y="400" font-size="21" font-weight="500" fill="#c3c8e8">Item</text>
+    <text x="590" y="400" font-size="21" font-weight="500" fill="#c3c8e8">Pessoa</text>
+    <text x="770" y="400" font-size="21" font-weight="500" fill="#c3c8e8">Status</text>
+    <path d="M160 424h820" stroke="#fff" stroke-opacity="0.14"/>
+    <rect x="160" y="444" width="6" height="48" rx="3" fill="#7c8cff"/>
+    <text x="186" y="477" font-size="26" font-weight="500" fill="#f3f4ff">Revisar a proposta</text>
+    <circle cx="622" cy="468" r="23" fill="#7c8cff" fill-opacity="0.35"/>
+    <text x="622" y="475" font-size="19" font-weight="600" fill="#fff" text-anchor="middle">AM</text>
+    <rect x="770" y="444" width="210" height="48" rx="8" fill="#f2a33c"/>
+    <text x="875" y="476" font-size="22" font-weight="700" fill="#101427" text-anchor="middle">Em andamento</text>
+    <path d="M160 512h820" stroke="#fff" stroke-opacity="0.14"/>
+    <rect x="160" y="532" width="6" height="48" rx="3" fill="#7c8cff"/>
+    <text x="186" y="565" font-size="26" font-weight="500" fill="#f3f4ff">Publicar a página</text>
+    <circle cx="622" cy="556" r="23" fill="#7c8cff" fill-opacity="0.35"/>
+    <text x="622" y="563" font-size="19" font-weight="600" fill="#fff" text-anchor="middle">RL</text>
+    <rect x="770" y="532" width="210" height="48" rx="8" fill="#2fb67c"/>
+    <text x="875" y="564" font-size="22" font-weight="700" fill="#101427" text-anchor="middle">Concluído</text>
+    <path d="M160 600h820" stroke="#fff" stroke-opacity="0.14"/>
+    <rect x="160" y="620" width="6" height="48" rx="3" fill="#7c8cff"/>
+    <text x="186" y="653" font-size="26" font-weight="500" fill="#f3f4ff">Conferir os anexos</text>
+    <circle cx="622" cy="644" r="23" fill="#7c8cff" fill-opacity="0.35"/>
+    <text x="622" y="651" font-size="19" font-weight="600" fill="#fff" text-anchor="middle">JP</text>
+    <rect x="770" y="620" width="210" height="48" rx="8" fill="#e5566d"/>
+    <text x="875" y="652" font-size="22" font-weight="700" fill="#101427" text-anchor="middle">Parado</text>
+    <path d="M160 688h820" stroke="#fff" stroke-opacity="0.14"/>
+    <rect x="160" y="708" width="6" height="48" rx="3" fill="#7c8cff"/>
+    <text x="186" y="741" font-size="26" font-weight="500" fill="#f3f4ff">Ligar para o cliente</text>
+    <circle cx="622" cy="732" r="23" fill="#7c8cff" fill-opacity="0.35"/>
+    <text x="622" y="739" font-size="19" font-weight="600" fill="#fff" text-anchor="middle">AM</text>
+    <rect x="770" y="708" width="210" height="48" rx="8" fill="#2fb67c"/>
+    <text x="875" y="740" font-size="22" font-weight="700" fill="#101427" text-anchor="middle">Concluído</text>
+    <path d="M160 776h820" stroke="#fff" stroke-opacity="0.14"/>
+    <rect x="160" y="796" width="6" height="48" rx="3" fill="#7c8cff"/>
+    <text x="186" y="829" font-size="26" font-weight="500" fill="#f3f4ff">Montar o relatório</text>
+    <circle cx="622" cy="820" r="23" fill="#7c8cff" fill-opacity="0.35"/>
+    <text x="622" y="827" font-size="19" font-weight="600" fill="#fff" text-anchor="middle">CS</text>
+    <rect x="770" y="796" width="210" height="48" rx="8" fill="#f2a33c"/>
+    <text x="875" y="828" font-size="22" font-weight="700" fill="#101427" text-anchor="middle">Em andamento</text>
+    <path d="M1032 585h44m-10-8 10 8-10 8" fill="none" stroke="#7c8cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1092" y="290" width="388" height="180" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <g transform="translate(1122 318) scale(.85)"><path d="M30 8 12 36h14l-4 22 20-30H27Z" fill="#b9c3ff"/></g>
+    <text x="1190" y="356" font-size="30" font-weight="600" fill="#fff">Automação</text>
+    <text x="1122" y="408" font-size="21" font-weight="400" fill="#c3c8e8">Quando o status muda, avisa</text>
+    <text x="1122" y="438" font-size="21" font-weight="400" fill="#c3c8e8">a pessoa</text>
+    <rect x="1092" y="495" width="388" height="180" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <g transform="translate(1122 523) scale(.85)"><path d="M12 54V34M27 54V18M42 54V27" stroke="#b9c3ff" stroke-width="9" stroke-linecap="round"/></g>
+    <text x="1190" y="561" font-size="30" font-weight="600" fill="#fff">Painel</text>
+    <text x="1122" y="613" font-size="21" font-weight="400" fill="#c3c8e8">Soma vários quadros num</text>
+    <text x="1122" y="643" font-size="21" font-weight="400" fill="#c3c8e8">gráfico só</text>
+    <rect x="1092" y="700" width="388" height="180" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <g transform="translate(1122 728) scale(.85)"><path d="M28 6c2.5 15 8 20.500 23 23-15 2.500-20.500 8-23 23-2.500-15-8-20.500-23-23 15-2.500 20.500-8 23-23Z" fill="#b9c3ff"/></g>
+    <text x="1190" y="766" font-size="30" font-weight="600" fill="#fff">Assistente de IA</text>
+    <text x="1122" y="818" font-size="21" font-weight="400" fill="#c3c8e8">Lê e cria itens, com a</text>
+    <text x="1122" y="848" font-size="21" font-weight="400" fill="#c3c8e8">permissão de quem pede</text>
+  </g>
+</svg>

@@ -1,19 +1,24 @@
 ---
-// Explorador: a pasta Projetos, com o painel de tarefas azul do XP e as vistas do Finder
+// Explorador: uma das duas pastas de projetos (pessoais ou profissionais), com o painel de tarefas azul do XP e as vistas do Finder
 // (ícones, lista e galeria). Clique seleciona, duplo clique abre e a barra de espaço espia.
 import type { CollectionEntry } from 'astro:content';
 import Ic from './Ic.astro';
 import { site } from '../../site.config';
 
 interface Props {
+  pasta: 'pessoais' | 'profissionais';
   projetos: CollectionEntry<'projetos'>[];
 }
 
-const { projetos } = Astro.props;
+const { pasta, projetos } = Astro.props;
+const outra =
+  pasta === 'pessoais'
+    ? { id: 'profissionais', nome: 'Projetos profissionais' }
+    : { id: 'pessoais', nome: 'Projetos pessoais' };
 const primeiro = projetos[0];
 ---
 
-<div class="explorador-raiz" data-explorador data-vista="icones" style="display:contents">
+<div class="explorador-raiz" data-explorador={pasta} data-vista="icones" style="display:contents">
   <div class="barra-ferramentas">
     <div class="seg" role="group" aria-label="Modo de exibição">
       <button type="button" data-cmd="vista:icones" aria-pressed="true" aria-label="Ícones" title="Ícones">
@@ -36,7 +41,7 @@ const primeiro = projetos[0];
 
   <div class="endereco">
     <span>Endereço</span>
-    <span class="campo"><Ic id="i-pasta" /> /home/guilherme/projetos</span>
+    <span class="campo"><Ic id={`i-pasta-${pasta}`} /> /home/guilherme/projetos/{pasta}</span>
   </div>
 
   <div class="explorador">
@@ -55,6 +60,7 @@ const primeiro = projetos[0];
       <div class="tp-caixa">
         <button class="tp-cab" type="button" aria-expanded="true">Outros locais <span class="chev">▲</span></button>
         <div class="tp-corpo">
+          <button class="tp-link" type="button" data-cmd={`abrir:${outra.id}`}><Ic id={`i-pasta-${outra.id}`} /> {outra.nome}</button>
           <button class="tp-link" type="button" data-cmd="abrir:sobre"><Ic id="i-usuario" /> Sobre mim</button>
           <button class="tp-link" type="button" data-cmd="abrir:contato"><Ic id="i-correio" /> Contato</button>
           <button class="tp-link" type="button" data-cmd="abrir:terminal"><Ic id="i-terminal" /> Terminal</button>
@@ -86,7 +92,7 @@ const primeiro = projetos[0];
       <div class="pr-cab" aria-hidden="true">
         <span>Nome</span><span>Tipo</span><span>Situação</span><span>Código</span>
       </div>
-      <ul class="pr-lista" aria-label="Projetos">
+      <ul class="pr-lista" aria-label={pasta === 'pessoais' ? 'Projetos pessoais' : 'Projetos profissionais'}>
         {
           projetos.map((p, i) => (
             <li>

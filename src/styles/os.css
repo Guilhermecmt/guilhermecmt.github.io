@@ -2082,6 +2082,11 @@ html:not([data-ocultos]) [data-oculto] {
     overflow: auto;
   }
 
+  /* Com muitos apps a tela rola; nada encolhe para caber. */
+  .js .home > * {
+    flex-shrink: 0;
+  }
+
   .home-status {
     position: sticky;
     top: 0;
@@ -2243,6 +2248,9 @@ html:not([data-ocultos]) [data-oculto] {
   }
 
   .home-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;

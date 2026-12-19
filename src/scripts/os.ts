@@ -7,6 +7,12 @@
 import { iniciarMinas } from './minas';
 import { iniciarPaciencia } from './paciencia';
 
+// As duas pastas de projetos. O id é também o nome da janela e o da pasta em ~/projetos.
+type Pasta = 'pessoais' | 'profissionais';
+const PASTAS: Record<Pasta, string> = { pessoais: 'Projetos pessoais', profissionais: 'Projetos profissionais' };
+const idsPastas = Object.keys(PASTAS) as Pasta[];
+const ehPasta = (id: string): id is Pasta => (idsPastas as string[]).includes(id);
+
 interface Projeto {
   slug: string;
   titulo: string;
@@ -14,6 +20,7 @@ interface Projeto {
   tipo: string;
   situacao: string;
   codigo: 'privado' | 'aberto' | 'publico' | 'empresa';
+  pasta: Pasta;
   stack: string[];
   demo: string | null;
   repo: string | null;
@@ -50,6 +57,7 @@ const raiz = document.documentElement;
 const os = $('#os')!;
 const dados: Dados = JSON.parse($('#os-dados')!.textContent || '{}');
 const porSlug = new Map(dados.projetos.map((p) => [p.slug, p]));
+const daPasta = (pasta: Pasta) => dados.projetos.filter((p) => p.pasta === pasta);
 
 const movel = matchMedia('(max-width: 759px)');
 const prefereEscuro = matchMedia('(prefers-color-scheme: dark)');
@@ -112,6 +120,7 @@ for (const el of $$('.janela')) {
 let zTopo = 20;
 let ativa: string | null = null;
 let areaAtual = 1;
+let ultimaPasta: Pasta = 'profissionais'; // a pasta de projetos usada por último
 
 function area(): Geo {
   const y = MENU_H + 6;
@@ -170,6 +179,7 @@ function focar(id: string, op: { semUrl?: boolean } = {}) {
   if (ativa !== id || Number(j.el.style.zIndex) < zTopo) j.el.style.zIndex = String(++zTopo);
   for (const o of janelas.values()) o.el.classList.toggle('ativa', o === j);
   ativa = id;
+  if (ehPasta(id)) ultimaPasta = id;
   atualizarBarra();
   if (!op.semUrl) sincronizarUrl(false);
 }
@@ -234,7 +244,41 @@ function alvoDock(id: string): DOMRect {
   return new DOMRect(innerWidth / 2 - 22, innerHeight - 52, 44, 44);
 }
 
+// As duas pastas de projetos no espaço livre: lado a lado quando cabem; senão em cascata, com a
+// barra de título da de trás à mostra.
+function arrumarPastas(x: number, larg: number) {
+  const a = area();
+  const h = Math.min(590, a.h - 20);
+  const y = a.y + Math.max(10, (a.h - h) / 2 - 10);
+  const [tras, frente] = idsPastas.map((id) => janelas.get(id)!);
+  if (larg >= 1300) {
+    const w = Math.min(760, (larg - 20) / 2);
+    tras.geo = { x, y, w, h };
+    frente.geo = { x: x + w + 20, y, w, h };
+  } else {
+    const passo = 38;
+    const w = Math.min(900, larg) - passo;
+    tras.geo = { x, y, w, h: h - passo };
+    frente.geo = { x: x + passo, y: y + passo, w, h: h - passo };
+  }
+}
+
+// "Abrir os projetos" abre as duas pastas. Se uma já está aberta, ela fica onde o visitante a deixou.
+function abrirPastas(origem?: Element | null) {
+  if (!movel.matches && idsPastas.every((id) => !janelas.get(id)!.aberta)) {
+    const a = area();
+    const margem = a.w >= 1000 ? 106 : 0;
+    const larg = Math.min(a.w - margem * 2, 1560);
+    arrumarPastas(a.x + (a.w - larg) / 2, larg);
+  }
+  for (const id of idsPastas) abrir(id, origem);
+}
+
 function abrir(id: string, origem?: Element | null, op: { semUrl?: boolean; geo?: Geo } = {}) {
+  if (id === 'projetos') {
+    abrirPastas(origem);
+    return;
+  }
   const j = janelas.get(id);
   if (!j) return;
   fecharPopovers();
@@ -692,23 +736,35 @@ dock.addEventListener('pointerleave', () => {
 });
 
 /* ============================================================
-   Explorador (pasta Projetos)
+   Explorador (as pastas Projetos pessoais e Projetos profissionais)
    ============================================================ */
 
-const explorador = $('[data-explorador]')!;
-const listaPr = $('.pr-lista', explorador)!;
-let selecionado = dados.projetos[0]?.slug ?? '';
+interface Explorador {
+  pasta: Pasta;
+  el: HTMLElement;
+  lista: HTMLElement;
+  selecionado: string;
+}
+
+const exploradores = $$('[data-explorador]').map((el): Explorador => {
+  const pasta = el.dataset.explorador as Pasta;
+  return { pasta, el, lista: $('.pr-lista', el)!, selecionado: daPasta(pasta)[0]?.slug ?? '' };
+});
+const explDe = (pasta: Pasta) => exploradores.find((e) => e.pasta === pasta)!;
+const explAtual = () => explDe(ultimaPasta);
 
 const textoCodigo = { aberto: 'código aberto', publico: 'código público', privado: 'código privado', empresa: 'feito no trabalho' };
 
-const itemPr = (slug: string) => $<HTMLElement>(`.pr-item[data-slug="${slug}"]`, listaPr);
-const itensVisiveis = () => $$('.pr-item', listaPr).filter((i) => !i.closest('li')!.hidden);
+const itemPr = (slug: string) => $<HTMLElement>(`[data-explorador] .pr-item[data-slug="${slug}"]`);
+const itensVisiveis = (ex: Explorador) => $$('.pr-item', ex.lista).filter((i) => !i.closest('li')!.hidden);
 
 function selecionar(slug: string, rolar = true) {
   const p = porSlug.get(slug);
   if (!p) return;
-  selecionado = slug;
-  for (const it of $$('.pr-item', listaPr)) it.classList.toggle('sel', it.dataset.slug === slug);
+  const ex = explDe(p.pasta);
+  const explorador = ex.el;
+  ex.selecionado = slug;
+  for (const it of $$('.pr-item', ex.lista)) it.classList.toggle('sel', it.dataset.slug === slug);
 
   $('[data-detalhes]', explorador)!.innerHTML =
     `<b>${esc(p.titulo)}</b><p>${esc(p.tipo)}</p><p>${esc(p.situacao)} · ${textoCodigo[p.codigo]}</p>` +
@@ -731,22 +787,22 @@ function selecionar(slug: string, rolar = true) {
   $('[data-galeria-titulo]', explorador)!.textContent = p.titulo;
   $('[data-galeria-resumo]', explorador)!.textContent = p.resumo;
 
-  atualizarStatus();
+  atualizarStatus(ex);
   if (rolar) itemPr(slug)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   if (espiado) preencherEspiar(slug);
 }
 
-function atualizarStatus() {
-  const n = itensVisiveis().length;
-  $('[data-status]', explorador)!.textContent = `${n} ${n === 1 ? 'objeto' : 'objetos'}${selecionado ? ' · 1 selecionado' : ''}`;
+function atualizarStatus(ex: Explorador) {
+  const n = itensVisiveis(ex).length;
+  $('[data-status]', ex.el)!.textContent = `${n} ${n === 1 ? 'objeto' : 'objetos'}${ex.selecionado ? ' · 1 selecionado' : ''}`;
 }
 
-function moverSelecao(tecla: string) {
-  const itens = itensVisiveis();
+function moverSelecao(ex: Explorador, tecla: string) {
+  const itens = itensVisiveis(ex);
   if (!itens.length) return;
-  let i = itens.findIndex((it) => it.dataset.slug === selecionado);
+  let i = itens.findIndex((it) => it.dataset.slug === ex.selecionado);
   if (i < 0) i = 0;
-  const vista = explorador.dataset.vista;
+  const vista = ex.el.dataset.vista;
   let colunas = 1;
   if (vista === 'icones') {
     const topo = itens[0].offsetTop;
@@ -764,43 +820,45 @@ function moverSelecao(tecla: string) {
   novo.focus({ preventScroll: true });
 }
 
-listaPr.addEventListener('click', (ev) => {
-  const it = (ev.target as Element).closest<HTMLElement>('.pr-item');
-  if (!it || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button !== 0) return;
-  ev.preventDefault();
-  selecionar(it.dataset.slug!, false);
-  // Teclado (Enter), toque e celular abrem com um toque; o mouse pede duplo clique.
-  if (ev.detail === 0 || ultimoPonteiro !== 'mouse' || movel.matches) abrir(`projeto-${it.dataset.slug}`, $('.ic-box', it));
-});
+for (const ex of exploradores) {
+  ex.lista.addEventListener('click', (ev) => {
+    const it = (ev.target as Element).closest<HTMLElement>('.pr-item');
+    if (!it || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button !== 0) return;
+    ev.preventDefault();
+    selecionar(it.dataset.slug!, false);
+    // Teclado (Enter), toque e celular abrem com um toque; o mouse pede duplo clique.
+    if (ev.detail === 0 || ultimoPonteiro !== 'mouse' || movel.matches) abrir(`projeto-${it.dataset.slug}`, $('.ic-box', it));
+  });
 
-listaPr.addEventListener('dblclick', (ev) => {
-  const it = (ev.target as Element).closest<HTMLElement>('.pr-item');
-  if (it && ultimoPonteiro === 'mouse') abrir(`projeto-${it.dataset.slug}`, $('.ic-box', it));
-});
+  ex.lista.addEventListener('dblclick', (ev) => {
+    const it = (ev.target as Element).closest<HTMLElement>('.pr-item');
+    if (it && ultimoPonteiro === 'mouse') abrir(`projeto-${it.dataset.slug}`, $('.ic-box', it));
+  });
 
-$<HTMLInputElement>('[data-filtro]', explorador)!.addEventListener('input', (ev) => {
-  const q = normalizar((ev.target as HTMLInputElement).value.trim());
-  for (const it of $$('.pr-item', listaPr)) it.closest('li')!.hidden = !!q && !normalizar(it.dataset.texto ?? '').includes(q);
-  const visiveisAgora = itensVisiveis();
-  if (visiveisAgora.length && !visiveisAgora.some((it) => it.dataset.slug === selecionado)) selecionar(visiveisAgora[0].dataset.slug!);
-  atualizarStatus();
-  filtroVazio((ev.target as HTMLInputElement).value.trim());
-});
+  $<HTMLInputElement>('[data-filtro]', ex.el)!.addEventListener('input', (ev) => {
+    const q = normalizar((ev.target as HTMLInputElement).value.trim());
+    for (const it of $$('.pr-item', ex.lista)) it.closest('li')!.hidden = !!q && !normalizar(it.dataset.texto ?? '').includes(q);
+    const visiveisAgora = itensVisiveis(ex);
+    if (visiveisAgora.length && !visiveisAgora.some((it) => it.dataset.slug === ex.selecionado)) selecionar(visiveisAgora[0].dataset.slug!);
+    atualizarStatus(ex);
+    filtroVazio(ex, (ev.target as HTMLInputElement).value.trim());
+  });
 
-explorador.addEventListener('click', (ev) => {
-  const cab = (ev.target as Element).closest('.tp-cab');
-  if (cab) cab.setAttribute('aria-expanded', String(cab.getAttribute('aria-expanded') !== 'true'));
-});
+  ex.el.addEventListener('click', (ev) => {
+    const cab = (ev.target as Element).closest('.tp-cab');
+    if (cab) cab.setAttribute('aria-expanded', String(cab.getAttribute('aria-expanded') !== 'true'));
+  });
+}
 
 function definirVista(v: string) {
   if (!['icones', 'lista', 'galeria'].includes(v)) return;
-  explorador.dataset.vista = v;
+  for (const ex of exploradores) ex.el.dataset.vista = v;
   for (const b of $$('[data-cmd^="vista:"]')) {
     const sim = b.dataset.cmd === `vista:${v}`;
     b.setAttribute(b.getAttribute('role') === 'menuitemradio' ? 'aria-checked' : 'aria-pressed', String(sim));
   }
   local.gravar('os.vista', v);
-  if (v === 'galeria') selecionar(selecionado);
+  if (v === 'galeria') for (const ex of exploradores) selecionar(ex.selecionado);
 }
 
 /* ============================================================
@@ -853,7 +911,7 @@ espiarEl.addEventListener('click', (ev) => {
 });
 
 function vizinhoEspiado(passo: number) {
-  const slugs = dados.projetos.map((p) => p.slug);
+  const slugs = daPasta(porSlug.get(espiado ?? '')?.pasta ?? ultimaPasta).map((p) => p.slug);
   const i = slugs.indexOf(espiado ?? '');
   const novo = slugs[(i + passo + slugs.length) % slugs.length];
   selecionar(novo);
@@ -876,7 +934,8 @@ interface Resultado {
 }
 
 const indice: Resultado[] = [
-  { grupo: 'Aplicativos', titulo: 'Projetos', sub: 'Explorador', icone: 'i-pasta', cmd: 'abrir:projetos', desc: 'A pasta com todos os projetos.', extra: 'pasta portfolio' },
+  { grupo: 'Aplicativos', titulo: PASTAS.pessoais, sub: 'Explorador', icone: 'i-pasta-pessoais', cmd: 'abrir:pessoais', desc: 'A pasta com o que o Guilherme faz por conta própria.', extra: 'pasta portfolio' },
+  { grupo: 'Aplicativos', titulo: PASTAS.profissionais, sub: 'Explorador', icone: 'i-pasta-profissionais', cmd: 'abrir:profissionais', desc: 'A pasta com o que o Guilherme faz no trabalho.', extra: 'pasta portfolio trabalho empresa' },
   { grupo: 'Aplicativos', titulo: 'Sobre mim', sub: 'Sobre', icone: 'i-usuario', cmd: 'abrir:sobre', desc: 'Quem é o Guilherme e com o que ele trabalha.', extra: 'curriculo perfil guilherme' },
   { grupo: 'Aplicativos', titulo: 'Contato', sub: 'Correio', icone: 'i-correio', cmd: 'abrir:contato', desc: 'Mande um e-mail ou peça acesso a um repositório.', extra: 'email e-mail mensagem linkedin' },
   { grupo: 'Aplicativos', titulo: 'Terminal', sub: 'Prompt de comando', icone: 'i-terminal', cmd: 'abrir:terminal', desc: 'Para quem prefere digitar. Comece com "ajuda".', extra: 'cmd prompt console shell' },
@@ -1164,7 +1223,7 @@ function linhasBoot() {
     '[    0.418273] Carregando o GuiOs 26x.04p...',
     `${OK} Iniciado o Registro do Sistema.`,
     `${OK} Montado /home/guilherme.`,
-    `${OK} Montado /home/guilherme/projetos (${dados.projetos.length} itens).`,
+    ...idsPastas.map((id) => `${OK} Montado /home/guilherme/projetos/${id} (${daPasta(id).length} itens).`),
     `${OK} Iniciado o Gerenciador de Janelas.`,
     `${OK} Carregado o esquema de cores ${nomesEsquema[raiz.dataset.esquema ?? 'azul'] ?? 'Azul'}.`,
     `${OK} Iniciado o Dock.`,
@@ -1176,17 +1235,18 @@ function linhasBoot() {
 function layoutInicial() {
   let ids: string[] = JSON.parse((movel.matches ? os.dataset.inicialMovel : os.dataset.inicial) || '[]');
   const a = area();
-  if (!movel.matches && ids.includes('projetos') && ids.includes('sobre')) {
+  if (!movel.matches && ids.includes('profissionais') && ids.includes('sobre')) {
     if (a.w >= 1180 && a.h >= 520) {
       const ws = 370;
       const xs = a.x + a.w - ws - 24;
       const sobre = janelas.get('sobre')!;
       sobre.geo = { x: xs, y: a.y + 10, w: ws, h: Math.min(600, a.h - 10) };
-      const xp = 112;
-      const wp = Math.min(900, xs - xp - 28);
-      const hp = Math.min(590, a.h - 20);
-      janelas.get('projetos')!.geo = { x: xp, y: a.y + Math.max(10, (a.h - hp) / 2 - 10), w: wp, h: hp };
-    } else ids = ['projetos'];
+      arrumarPastas(112, xs - 112 - 28);
+    } else {
+      ids = [...idsPastas];
+      const margem = a.w >= 1000 ? 106 : 0;
+      arrumarPastas(a.x + margem, a.w - margem);
+    }
   }
   for (const id of ids) abrir(id, null, { semUrl: true });
   sincronizarUrl(false);
@@ -1353,7 +1413,11 @@ function tipo(c: string[] | null): 'dir' | 'arq' | null {
   if (c.length === 1)
     return ['projetos', '.lixeira', 'System'].includes(c[0]) ? 'dir' : ARQUIVOS_HOME.includes(c[0]) ? 'arq' : null;
   if (c[0] === 'System') return c.length === 2 && c[1] === 'README_FINAL_FINAL_2.txt' ? 'arq' : null;
-  if (c[0] === 'projetos' && porSlug.has(c[1])) return c.length === 2 ? 'dir' : c.length === 3 && c[2] === 'README.md' ? 'arq' : null;
+  if (c[0] === 'projetos' && ehPasta(c[1])) {
+    if (c.length === 2) return 'dir';
+    if (porSlug.get(c[2])?.pasta !== c[1]) return null;
+    return c.length === 3 ? 'dir' : c.length === 4 && c[3] === 'README.md' ? 'arq' : null;
+  }
   if (c[0] === '.lixeira' && c.length === 2 && c[1] === 'portfolio-v1.html' && lixeiraCheia()) return 'arq';
   return null;
 }
@@ -1365,8 +1429,9 @@ function listar(c: string[], ocultos: boolean): { nome: string; dir: boolean }[]
       { nome: 'projetos', dir: true },
       ...ARQUIVOS_HOME.map((nome) => ({ nome, dir: false })),
     ];
-  if (c[0] === 'projetos' && c.length === 1) return dados.projetos.map((p) => ({ nome: p.slug, dir: true }));
-  if (c[0] === 'projetos' && c.length === 2) return [{ nome: 'README.md', dir: false }];
+  if (c[0] === 'projetos' && c.length === 1) return idsPastas.map((nome) => ({ nome, dir: true }));
+  if (c[0] === 'projetos' && c.length === 2) return daPasta(c[1] as Pasta).map((p) => ({ nome: p.slug, dir: true }));
+  if (c[0] === 'projetos' && c.length === 3) return [{ nome: 'README.md', dir: false }];
   if (c[0] === '.lixeira') return lixeiraCheia() ? [{ nome: 'portfolio-v1.html', dir: false }] : [];
   if (c[0] === 'System') return [{ nome: 'README_FINAL_FINAL_2.txt', dir: false }];
   return [];
@@ -1385,7 +1450,7 @@ function lerArquivo(c: string[]) {
     );
   if (nome === 'contato.txt') return `E-mail:   ${dados.email}\nLinkedIn: ${dados.linkedin}\nGitHub:   ${dados.github}\n`;
   if (c[0] === 'projetos') {
-    const p = porSlug.get(c[1])!;
+    const p = porSlug.get(c[2])!;
     return (
       `# ${p.titulo}\n\n${p.resumo}\n\n` +
       `Tipo:        ${p.tipo}\nSituação:    ${p.situacao}\n` +
@@ -1402,7 +1467,8 @@ function alvoDeCaminho(c: string[]): { nome: string; cmd: string } | null {
     return c.length === 1 ? { nome: 'System', cmd: 'abrir:system' } : { nome: 'README_FINAL_FINAL_2.txt', cmd: 'abrir:readme-final' };
   if (c[0] === 'projetos') {
     if (c.length === 1) return { nome: 'Projetos', cmd: 'abrir:projetos' };
-    const p = porSlug.get(c[1]);
+    if (c.length === 2 && ehPasta(c[1])) return { nome: PASTAS[c[1]], cmd: `abrir:${c[1]}` };
+    const p = porSlug.get(c[2]);
     return p ? { nome: p.titulo, cmd: `projeto:${p.slug}` } : null;
   }
   const mapa: Record<string, { nome: string; cmd: string }> = {
@@ -1426,6 +1492,11 @@ function definirCwd(c: string[]) {
 const appsTerminal: Record<string, string> = {
   projetos: 'projetos',
   explorador: 'projetos',
+  pessoais: 'pessoais',
+  'projetos pessoais': 'pessoais',
+  profissionais: 'profissionais',
+  'projetos profissionais': 'profissionais',
+  trabalho: 'profissionais',
   sobre: 'sobre',
   contato: 'contato',
   correio: 'contato',
@@ -1620,7 +1691,7 @@ const VERBOS_CLAUDE = ['Ponderando', 'Maquinando', 'Cogitando', 'Fermentando ide
 const PIADAS_CLAUDE = [
   'Eu responderia, mas estou sem tokens. Enquanto isso, o Guilherme responde de graça: /contato',
   'Analisei a pergunta com 0 tokens. Conclusão: os projetos do Guilherme são ótimos. (Não precisei de tokens para isso.)',
-  'Minha janela de contexto está vazia. A sua pode ter 9 projetos: /projetos',
+  `Minha janela de contexto está vazia. A sua pode ter ${dados.projetos.length} projetos: /projetos`,
   'Erro 402: pagamento necessário. Aceito chave de API, café ou uma entrevista com o Guilherme.',
   'Posso alucinar uma resposta, mas o Guilherme prefere que eu não faça isso no portfólio dele.',
   'Pensei muito e escrevi um código lindo. Pena que ele mora num lugar sem tokens.',
@@ -1763,8 +1834,12 @@ function rodar(linha: string) {
       break;
     }
     case 'projetos':
-      for (const p of dados.projetos) escrever(`  ${p.slug.padEnd(22)}${p.tipo}\n`);
-      escrever(`\n  ${dados.projetos.length} projetos. Use: abrir <nome>\n\n`, 'destaque');
+      for (const id of idsPastas) {
+        escrever(`${PASTAS[id]}\n`, 't-azul');
+        for (const p of daPasta(id)) escrever(`  ${p.slug.padEnd(24)}${p.tipo}\n`);
+        escrever('\n');
+      }
+      escrever(`  ${dados.projetos.length} projetos. Use: abrir <nome>\n\n`, 'destaque');
       break;
     case 'cd': {
       const c = resolver(arg || '~');
@@ -1796,7 +1871,7 @@ function rodar(linha: string) {
     case 'xdg-open':
     case 'start': {
       const alvo = acharAlvo(arg || '.');
-      if (!alvo) escrever(`Não encontrei "${arg}". Digite ls ~/projetos para ver a lista.\n\n`, 'erro');
+      if (!alvo) escrever(`Não encontrei "${arg}". Digite projetos para ver a lista.\n\n`, 'erro');
       else {
         escrever(`Abrindo ${alvo.nome}...\n\n`, 'ok');
         executar(alvo.cmd);
@@ -1972,7 +2047,7 @@ function rodar(linha: string) {
       const c = resolver(alvoRm);
       if (normalizar(alvoRm).includes('system32')) telaAzul();
       else if (c && c[0] === 'projetos' && alvoRm)
-        escrever(`rm: não foi possível remover '${c[1] ?? 'projetos'}': o arquivo está em uso por um recrutador.\n`, 'erro');
+        escrever(`rm: não foi possível remover '${c[c.length - 1]}': o arquivo está em uso por um recrutador.\n`, 'erro');
       else if (arg.includes('-rf')) escrever('rm: nada foi apagado. Aqui é um portfólio.\n', 'erro');
       else escrever(`rm: não foi possível remover '${alvoRm}': Permissão negada\n`, 'erro');
       break;
@@ -2440,12 +2515,30 @@ const opcaoContato = (rotulo: string, assunto: string, texto: string): OpcaoPg =
 
 // 1. O filtro de projetos não achou nada.
 let timerFiltro = 0;
-function filtroVazio(termo: string) {
+function filtroVazio(ex: Explorador, termo: string) {
   window.clearTimeout(timerFiltro);
   if (termo.length < 3) return;
   timerFiltro = window.setTimeout(() => {
-    if (itensVisiveis().length) return;
-    dica('filtro', janelas.get('projetos')!.el, 'Procurei em todas as pastas. Esse projeto ainda não existe… mas o Guilherme pode fazer um.', [
+    if (itensVisiveis(ex).length) return;
+    // Pode estar na outra pasta: aí o agente aponta, em vez de dizer que não existe.
+    const q = normalizar(termo);
+    const outra = exploradores.find((e) => $$('.pr-item', e.lista).some((it) => normalizar(it.dataset.texto ?? '').includes(q)));
+    if (outra) {
+      dica(`filtro-${outra.pasta}`, janelas.get(ex.pasta)!.el, `Aqui não tem, mas achei na pasta ${PASTAS[outra.pasta]}.`, [
+        {
+          rotulo: 'Abrir a outra pasta',
+          acao: () => {
+            esconderPinguim(true);
+            const campo = $<HTMLInputElement>('[data-filtro]', outra.el)!;
+            campo.value = termo;
+            campo.dispatchEvent(new Event('input'));
+            abrir(outra.pasta);
+          },
+        },
+      ]);
+      return;
+    }
+    dica('filtro', janelas.get(ex.pasta)!.el, 'Procurei em todas as pastas. Esse projeto ainda não existe… mas o Guilherme pode fazer um.', [
       opcaoContato('Pedir esse projeto', `Ideia de projeto: ${termo}`, `Olá, Guilherme! Procurei por "${termo}" no seu portfólio e não achei. Topa conversar sobre isso?`),
       { rotulo: 'Só estava testando', acao: () => falar('Eu também testo tudo. Por isso me chamam de agente.', [], 3000) },
     ]);
@@ -2601,7 +2694,7 @@ const statusCofre = $('[data-cofre-status]', cofre.el)!;
 let tentativasCofre = 0;
 
 const humano = () => sessao.ler('os.humano') === '1';
-// Projetos na pasta (o último algarismo), depois quatro pegadinhas: os pinguins do Compressor (3),
+// Projetos nas duas pastas (o último algarismo), depois quatro pegadinhas: os pinguins do Compressor (3),
 // a arca, que era de Noé (0), o que Sócrates sabia (1) e a precedência da multiplicação (6).
 const combinacao = () => [dados.projetos.length % 10, 3, 0, 1, 6];
 
@@ -2672,7 +2765,7 @@ function testarCofre() {
   statusCofre.textContent =
     ERROS_COFRE[(tentativasCofre - 1) % ERROS_COFRE.length] +
     (tentativasCofre >= 2
-      ? ' Dica: a primeira resposta está na pasta Projetos. As outras são pegadinhas: leia de novo, com calma.'
+      ? ' Dica: a primeira resposta está nas duas pastas de projetos, somadas. As outras são pegadinhas: leia de novo, com calma.'
       : '');
   if (!semMovimento())
     $('.cofre-segredo', cofre.el)!.animate(
@@ -2763,6 +2856,10 @@ function cowsay(texto: string) {
 
 // fortune: a frase do dia, sempre puxando um projeto.
 const SORTES: Record<string, string> = {
+  manday: 'Segunda-feira também pode ser um bom dia. Depende do quadro. (abrir manday)',
+  'portal-do-colaborador': 'Férias aprovadas são a melhor notificação que existe. (abrir portal)',
+  'analisador-de-cartoes': 'Toda fatura conta uma história. Esta confere a soma. (abrir analisador)',
+  cais: 'Todo deploy merece um porto seguro e um caminho de volta. (abrir cais)',
   'academia-dos-sabios': '"Conhece-te a ti mesmo." Sócrates. Hoje ele responde de volta. (abrir academia)',
   compressor: 'Um PDF 75% menor é um PDF 75% mais feliz. (abrir compressor)',
   'dashboards-hub': 'Um login, três painéis e nenhum post-it com senha. (abrir dashboards-hub)',
@@ -3296,11 +3393,13 @@ function executar(cmd: string, origem?: Element | null) {
       definirVista(arg);
       break;
     case 'espiar':
-      espiar(arg || selecionado);
+      espiar(arg || explAtual().selecionado);
       break;
-    case 'abrir-sel':
-      abrir(`projeto-${selecionado}`, $('.ic-box', itemPr(selecionado) ?? document));
+    case 'abrir-sel': {
+      const s = explAtual().selecionado;
+      abrir(`projeto-${s}`, $('.ic-box', itemPr(s) ?? document));
       break;
+    }
     case 'fechar-espiar':
       fecharEspiar();
       break;
@@ -3502,17 +3601,18 @@ document.addEventListener('keydown', (ev) => {
   } else if (ev.key === 'F3') {
     ev.preventDefault();
     alternarMc();
-  } else if (ativa === 'projetos' && !mcAtivo) {
+  } else if (ativa && ehPasta(ativa) && !mcAtivo) {
+    const ex = explDe(ativa);
     const emControle = alvo.closest('button, a, summary') && !alvo.closest('.pr-item');
     if (ev.key === ' ' && !emControle) {
       ev.preventDefault();
-      espiar(selecionado);
+      espiar(ex.selecionado);
     } else if (ev.key.startsWith('Arrow') && !emControle) {
       ev.preventDefault();
-      moverSelecao(ev.key);
+      moverSelecao(ex, ev.key);
     } else if (ev.key === 'Enter' && !emControle) {
       ev.preventDefault();
-      abrir(`projeto-${selecionado}`, $('.ic-box', itemPr(selecionado) ?? document));
+      abrir(`projeto-${ex.selecionado}`, $('.ic-box', itemPr(ex.selecionado) ?? document));
     }
   }
 });
@@ -3530,7 +3630,7 @@ aplicarAparencia();
 aplicarOcultos(local.ler('os.ocultos') === '1');
 atualizarPrompt();
 definirVista(local.ler('os.vista') ?? (movel.matches ? 'lista' : 'icones'));
-selecionar(selecionado, false);
+for (const ex of exploradores) selecionar(ex.selecionado, false);
 atualizarBarra();
 atualizarDock();
 relogio();

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Diagrama do Portal do Colaborador, com doze módulos e um login">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1722"/><stop offset="1" stop-color="#1a2c42"/></linearGradient>
+    <radialGradient id="brilho" cx="0.8" cy="0.1" r="0.6"><stop offset="0" stop-color="#7fa6d6" stop-opacity="0.3"/><stop offset="1" stop-color="#7fa6d6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cartao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.09"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#fundo)"/>
+  <rect width="1600" height="1000" fill="url(#brilho)"/>
+  <g font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+    <text x="120" y="150" font-size="26" font-weight="600" fill="#bcd2ec" letter-spacing="4">PORTAL DE RH</text>
+    <text x="120" y="215" font-size="52" font-weight="600" fill="#fff">A vida na empresa num endereço só</text>
+    <rect x="120" y="290" width="1360" height="96" rx="20" fill="#7fa6d6" fill-opacity="0.15" stroke="#7fa6d6" stroke-opacity="0.6"/>
+    <text x="160" y="333" font-size="28" font-weight="600" fill="#fff">Um login</text>
+    <text x="160" y="366" font-size="21" font-weight="400" fill="#c2d0e0">colaborador, gestor e RH veem cada um a sua parte</text>
+    <rect x="120" y="420" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="150" y="468" font-size="28" font-weight="600" fill="#fff">Ficha</text>
+    <text x="150" y="500" font-size="21" font-weight="400" fill="#c2d0e0">dados e histórico</text>
+    <rect x="465" y="420" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="495" y="468" font-size="28" font-weight="600" fill="#fff">Férias</text>
+    <text x="495" y="500" font-size="21" font-weight="400" fill="#c2d0e0">saldo e pedidos</text>
+    <rect x="810" y="420" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="840" y="468" font-size="28" font-weight="600" fill="#fff">Documentos</text>
+    <text x="840" y="500" font-size="21" font-weight="400" fill="#c2d0e0">com versões</text>
+    <rect x="1155" y="420" width="325" height="105" rx="20" fill="#7fa6d6" fill-opacity="0.28" stroke="#7fa6d6" stroke-opacity="0.8"/>
+    <text x="1185" y="468" font-size="28" font-weight="600" fill="#fff">Ponto</text>
+    <text x="1185" y="500" font-size="21" font-weight="400" fill="#c2d0e0">registro imutável</text>
+    <rect x="120" y="545" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="150" y="593" font-size="28" font-weight="600" fill="#fff">Avaliação</text>
+    <text x="150" y="625" font-size="21" font-weight="400" fill="#c2d0e0">nos dois sentidos</text>
+    <rect x="465" y="545" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="495" y="593" font-size="28" font-weight="600" fill="#fff">Recrutamento</text>
+    <text x="495" y="625" font-size="21" font-weight="400" fill="#c2d0e0">da vaga à admissão</text>
+    <rect x="810" y="545" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="840" y="593" font-size="28" font-weight="600" fill="#fff">Agenda</text>
+    <text x="840" y="625" font-size="21" font-weight="400" fill="#c2d0e0">pessoal</text>
+    <rect x="1155" y="545" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="1185" y="593" font-size="28" font-weight="600" fill="#fff">Salas</text>
+    <text x="1185" y="625" font-size="21" font-weight="400" fill="#c2d0e0">reservas</text>
+    <rect x="120" y="670" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="150" y="718" font-size="28" font-weight="600" fill="#fff">Inventário</text>
+    <text x="150" y="750" font-size="21" font-weight="400" fill="#c2d0e0">equipamentos</text>
+    <rect x="465" y="670" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="495" y="718" font-size="28" font-weight="600" fill="#fff">Cofre de senhas</text>
+    <text x="495" y="750" font-size="21" font-weight="400" fill="#c2d0e0">pessoal e de equipe</text>
+    <rect x="810" y="670" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="840" y="718" font-size="28" font-weight="600" fill="#fff">Pedidos</text>
+    <text x="840" y="750" font-size="21" font-weight="400" fill="#c2d0e0">com anexos</text>
+    <rect x="1155" y="670" width="325" height="105" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#fff" stroke-opacity="0.16"/>
+    <text x="1185" y="718" font-size="28" font-weight="600" fill="#fff">Ramais</text>
+    <text x="1185" y="750" font-size="21" font-weight="400" fill="#c2d0e0">lista telefônica</text>
+    <rect x="120" y="800" width="1360" height="86" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="160" y="852" font-size="26" font-weight="600" fill="#fff">Permissão por papel e por módulo</text>
+    <text x="1440" y="852" font-size="21" font-weight="400" fill="#c2d0e0" text-anchor="end">cada mudança vai para a auditoria</text>
+  </g>
+</svg>

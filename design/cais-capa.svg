@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Diagrama do Cais, do código ao site no ar, com a volta para a versão anterior e os serviços do painel">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071523"/><stop offset="1" stop-color="#0c2f52"/></linearGradient>
+    <radialGradient id="brilho" cx="0.8" cy="0.1" r="0.6"><stop offset="0" stop-color="#4fb8e6" stop-opacity="0.3"/><stop offset="1" stop-color="#4fb8e6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cartao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.09"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#fundo)"/>
+  <rect width="1600" height="1000" fill="url(#brilho)"/>
+  <g font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+    <text x="120" y="150" font-size="26" font-weight="600" fill="#a9def5" letter-spacing="4">PAINEL DE SERVIDORES</text>
+    <text x="120" y="215" font-size="52" font-weight="600" fill="#fff">Do código ao ar, com caminho de volta</text>
+    <rect x="120" y="310" width="310" height="140" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="148" y="370" font-size="30" font-weight="600" fill="#fff">Código</text>
+    <text x="148" y="410" font-size="21" font-weight="400" fill="#bcd3e2">no GitHub</text>
+    <path d="M436 380h26m-9-8 9 8-9 8" fill="none" stroke="#4fb8e6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="470" y="310" width="310" height="140" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="498" y="370" font-size="30" font-weight="600" fill="#fff">Imagem</text>
+    <text x="498" y="410" font-size="21" font-weight="400" fill="#bcd3e2">montada no servidor</text>
+    <path d="M786 380h26m-9-8 9 8-9 8" fill="none" stroke="#4fb8e6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="820" y="310" width="310" height="140" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="848" y="370" font-size="30" font-weight="600" fill="#fff">Versão nova</text>
+    <text x="848" y="410" font-size="21" font-weight="400" fill="#bcd3e2">sobe ao lado da atual</text>
+    <path d="M1136 380h26m-9-8 9 8-9 8" fill="none" stroke="#4fb8e6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1170" y="310" width="310" height="140" rx="20" fill="#4fb8e6" fill-opacity="0.22" stroke="#4fb8e6" stroke-opacity="0.8"/>
+    <text x="1198" y="370" font-size="30" font-weight="600" fill="#fff">No ar</text>
+    <text x="1198" y="410" font-size="21" font-weight="400" fill="#bcd3e2">com domínio e HTTPS</text>
+    <path d="M975 458v48a22 22 0 0 0 22 22h306a22 22 0 0 0 22-22v-40m-11 12 11-12 11 12" fill="none" stroke="#f3b35b" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1150" y="566" font-size="22" font-weight="500" fill="#f7cf95" text-anchor="middle">se a nova não responde, a anterior continua no ar</text>
+    <rect x="120" y="630" width="310" height="250" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <g transform="translate(148 660) scale(1.05)" fill="none" stroke="#a9def5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="28" cy="12" rx="22" ry="8"/><path d="M6 12v32c0 4.400 9.800 8 22 8s22-3.600 22-8V12M6 28c0 4.400 9.800 8 22 8s22-3.600 22-8"/></g>
+    <text x="148" y="790" font-size="28" font-weight="600" fill="#fff">Bancos de dados</text>
+    <text x="148" y="828" font-size="21" font-weight="400" fill="#bcd3e2">criados e ligados ao serviço</text>
+    <rect x="470" y="630" width="310" height="250" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <g transform="translate(498 660) scale(1.05)" fill="none" stroke="#a9def5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 28a22 22 0 1 1-7-16M44 2v11H33M28 16v13l9 6"/></g>
+    <text x="498" y="790" font-size="28" font-weight="600" fill="#fff">Backups</text>
+    <text x="498" y="828" font-size="21" font-weight="400" fill="#bcd3e2">com restauração testada</text>
+    <rect x="820" y="630" width="310" height="250" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <g transform="translate(848 660) scale(1.05)" fill="none" stroke="#a9def5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="44" height="42" rx="6"/><path d="M6 22h44M18 4v10M38 4v10M18 36l7 7 13-13"/></g>
+    <text x="848" y="790" font-size="28" font-weight="600" fill="#fff">Tarefas</text>
+    <text x="848" y="828" font-size="21" font-weight="400" fill="#bcd3e2">agendadas, com registro</text>
+    <rect x="1170" y="630" width="310" height="250" rx="20" fill="url(#cartao)" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <g transform="translate(1198 660) scale(1.05)" fill="none" stroke="#a9def5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="25" width="38" height="27" rx="6"/><path d="M17 25v-7a11 11 0 0 1 22 0v7M28 35v8"/></g>
+    <text x="1198" y="790" font-size="28" font-weight="600" fill="#fff">Certificados</text>
+    <text x="1198" y="828" font-size="21" font-weight="400" fill="#bcd3e2">renovados sozinhos</text>
+  </g>
+</svg>

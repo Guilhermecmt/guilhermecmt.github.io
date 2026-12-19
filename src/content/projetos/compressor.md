@@ -1,6 +1,7 @@
 ---
 titulo: Compressor
 resumo: Ferramenta interna que comprime, converte e organiza PDFs, imagens, vídeos e documentos do Office sem mandar nenhum arquivo para fora da empresa.
+pasta: profissionais
 ordem: 2
 tipo: Ferramenta interna (web e API)
 periodo: '2026'

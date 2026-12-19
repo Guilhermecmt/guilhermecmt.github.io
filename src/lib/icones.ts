@@ -52,6 +52,26 @@ export const iconesProjeto: Record<string, IconeProjeto> = {
     desenho:
       '<rect x="9" y="11" width="30" height="26" rx="3.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M15.5 31v-5M21.5 31v-10M27.5 31v-7M33.5 31v-13" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>',
   },
+  manday: {
+    cores: ['#93a5ff', '#2f3fc4'],
+    desenho:
+      '<rect x="9.5" y="11.5" width="17" height="6.6" rx="2"/><rect x="29" y="11.5" width="9.5" height="6.6" rx="2" opacity=".7"/><rect x="9.5" y="20.7" width="17" height="6.6" rx="2"/><rect x="29" y="20.7" width="9.5" height="6.6" rx="2"/><rect x="9.5" y="29.9" width="17" height="6.6" rx="2"/><rect x="29" y="29.9" width="9.5" height="6.6" rx="2" opacity=".7"/>',
+  },
+  'portal-do-colaborador': {
+    cores: ['#a9bdd6', '#3d5878'],
+    desenho:
+      '<rect x="9.5" y="14" width="29" height="22.5" rx="3.5" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="20" y="9.5" width="8" height="6.5" rx="1.8"/><circle cx="18.3" cy="22.4" r="3.1"/><path d="M13.2 31.6c0-3.3 2.2-5 5.1-5s5.1 1.7 5.1 5Z"/><path d="M27.4 21.6h6.4M27.4 26h6.4M27.4 30.4h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  },
+  'analisador-de-cartoes': {
+    cores: ['#cfe274', '#5f7f14'],
+    desenho:
+      '<path d="M11.5 11.5h24a3 3 0 0 1 3 3v2.6h-30v-2.6a3 3 0 0 1 3-3ZM8.5 21.4h30V31a3 3 0 0 1-3 3h-24a3 3 0 0 1-3-3Z"/><circle cx="31.5" cy="29.5" r="9" fill="#78982a"/><circle cx="31.5" cy="29.5" r="5.4" fill="none" stroke="#fff" stroke-width="2.8"/><path d="M35.6 33.6l4.4 4.4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',
+  },
+  cais: {
+    cores: ['#5cc3ea', '#0b3d73'],
+    desenho:
+      '<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="12.4" r="3.3"/><path d="M24 15.9v22M17.6 20.8h12.8"/><path d="M10.8 26.6c.6 6.8 5.8 11.4 13.2 11.4s12.6-4.6 13.2-11.4"/><path d="M8.6 30.6l2.2-4.4 4 2.8M39.4 30.6l-2.2-4.4-4 2.8"/></g>',
+  },
   rookgaard: {
     cores: ['#ffa36e', '#c03a17'],
     desenho:

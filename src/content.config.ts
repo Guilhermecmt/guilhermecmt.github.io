@@ -9,6 +9,8 @@ const projetos = defineCollection({
       titulo: z.string(),
       // Uma frase: o que é, para quem bate o olho no cartão.
       resumo: z.string(),
+      // Em qual das duas pastas da área de trabalho ele aparece; `ordem` vale dentro da pasta.
+      pasta: z.enum(['pessoais', 'profissionais']).default('pessoais'),
       ordem: z.number(),
       tipo: z.string(),
       periodo: z.string(),
